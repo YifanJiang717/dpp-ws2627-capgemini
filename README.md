@@ -1,8 +1,22 @@
-# Digital Product Passport
+# DPP AI Data and Compliance Layer
 
-Monorepo for the Digital Product Passport (DPP) platform — an SAP BTP application for creating, managing and publishing ESPR-aligned digital product passports with QR-code-based consumer access.
+**TUM × Capgemini · Winter Semester 2026/27**
 
-## Structure
+This project aims to extend an existing Fashion Digital Product Passport (DPP) platform
+with a reusable AI-assisted data and compliance layer. The existing CAP backend
+and React frontend provide the starting point for the team's new work.
+
+
+## Project origin and scope
+
+The inherited platform was developed by the previous TUM × Capgemini project team.
+Its source is https://github.com/RaphiGai/Digital-Product-Passport.
+The starting commit for this repository is
+[`ab7cbf4`](https://github.com/RaphiGai/Digital-Product-Passport/commit/ab7cbf46fea0738142a7f5ed5f5d0c8285bdad9d).
+The original Git history is retained to make the origin of the implementation traceable.
+
+
+## Repository structure
 
 | Folder | Content |
 |---|---|
@@ -11,9 +25,9 @@ Monorepo for the Digital Product Passport (DPP) platform — an SAP BTP applicat
 
 Both halves are independent deployables with their own `mta.yaml`; see the README in each folder for setup, development and deployment instructions.
 
-## Demo access
+## Original project demo
 
-A hosted demo runs on SAP BTP:
+The previous project team provided the following hosted demo on SAP BTP:
 
 - **DPP Studio (company app):** https://cf-procode-bas-dev-dpp-frontend-approuter.cfapps.eu10-004.hana.ondemand.com
 - **Demo login:** username `alice.advanced`, password `DPP` (demo tenant, `company_advanced` role)
