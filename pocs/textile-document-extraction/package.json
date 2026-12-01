@@ -1,0 +1,16 @@
+{
+  "name": "textile-document-extraction-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0"
+  },
+  "scripts": {
+    "extract": "node src/cli.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  }
+}
