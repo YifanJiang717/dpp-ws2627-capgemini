@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "0.1.0",
+  "fields": {
+    "productName": {
+      "status": "extracted",
+      "value": "Alpine Loop Jersey",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Product name Alpine Loop Jersey",
+          "sourceLabel": "Product name"
+        }
+      ]
+    },
+    "supplierName": {
+      "status": "extracted",
+      "value": "Nordtal Textile Works GmbH",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Supplier name Nordtal Textile Works GmbH",
+          "sourceLabel": "Supplier name"
+        }
+      ]
+    },
+    "supplierArticleCode": {
+      "status": "extracted",
+      "value": "NTW-J180-EC",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Article code NTW-J180-EC",
+          "sourceLabel": "Article code"
+        }
+      ]
+    },
+    "colour": {
+      "status": "extracted",
+      "value": "Écru",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Colour Écru",
+          "sourceLabel": "Colour"
+        }
+      ]
+    },
+    "countryOfOrigin": {
+      "status": "extracted",
+      "value": {
+        "country": "Portugal",
+        "scope": "Alpine Loop Jersey fabric"
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Country of origin Portugal",
+          "sourceLabel": "Country of origin"
+        }
+      ]
+    },
+    "fibreComposition": {
+      "status": "extracted",
+      "value": {
+        "declaration": "95% cotton, 5% elastane",
+        "scope": "Alpine Loop Jersey fabric"
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Fibre composition 95% cotton, 5% elastane",
+          "sourceLabel": "Fibre composition"
+        }
+      ]
+    },
+    "fabricMassPerArea": {
+      "status": "extracted",
+      "value": {
+        "amount": 180,
+        "unit": "g/m²",
+        "scope": "Alpine Loop Jersey fabric"
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Fabric mass per area 180 g/m²",
+          "sourceLabel": "Fabric mass per area"
+        }
+      ]
+    },
+    "recycledContent": {
+      "status": "extracted",
+      "value": {
+        "amount": 30,
+        "unit": "%",
+        "basis": "total fabric mass",
+        "scope": "Alpine Loop Jersey fabric"
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Recycled content 30% by total fabric mass",
+          "sourceLabel": "Recycled content"
+        }
+      ]
+    },
+    "batchNumber": {
+      "status": "extracted",
+      "value": "PT-26-1112-A",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Batch number PT-26-1112-A",
+          "sourceLabel": "Batch number"
+        }
+      ]
+    },
+    "productionDate": {
+      "status": "extracted",
+      "value": "2026-11-12",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Production date 12 November 2026",
+          "sourceLabel": "Production date"
+        }
+      ]
+    },
+    "productionStage": {
+      "status": "extracted",
+      "value": "Knitting and finishing",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Production stage Knitting and finishing",
+          "sourceLabel": "Production stage"
+        }
+      ]
+    },
+    "careInstructions": {
+      "status": "extracted",
+      "value": "Machine wash at 30 °C on a gentle cycle.\nDo not bleach or tumble dry.\nLine dry in shade. Iron on low heat.",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Care instructions\nMachine wash at 30 °C on a gentle cycle.\nDo not bleach or tumble dry.\nLine dry in shade. Iron on low heat.",
+          "sourceLabel": "Care instructions"
+        }
+      ]
+    },
+    "carbonFootprint": {
+      "status": "missing",
+      "value": null,
+      "evidence": []
+    }
+  }
+}
