@@ -2,15 +2,19 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { extractPdfText } from './extract-pdf-text.mjs';
+import { extractStructured } from './extract-structured.mjs';
+import { mockExtractionProvider } from './mock-extraction-provider.mjs';
 
 async function main(args) {
-  if (args.length !== 1) {
-    console.error('Usage: node src/cli.mjs <local-pdf-path>');
+  const paths = args.filter((arg) => arg !== '--structured');
+  const structured = args.includes('--structured');
+  if (paths.length !== 1 || args.length !== paths.length + Number(structured) || paths[0].startsWith('--')) {
+    console.error('Usage: node src/cli.mjs [--structured] <local-pdf-path>');
     process.exitCode = 2;
     return;
   }
 
-  const [filePath] = args;
+  const [filePath] = paths;
   const fileName = basename(filePath);
   let bytes;
   try {
@@ -32,6 +36,18 @@ async function main(args) {
     return;
   }
 
+  let fieldExtraction = { status: 'not_run', fields: [] };
+  if (structured && text.status === 'ok') {
+    try {
+      const { fields } = await extractStructured(text, mockExtractionProvider);
+      fieldExtraction = { status: 'completed', fields };
+    } catch (error) {
+      console.error(`Could not extract structured fields from ${fileName}: ${error.message}`);
+      process.exitCode = 1;
+      return;
+    }
+  }
+
   const result = {
     schemaVersion: '0.1.0',
     document: {
@@ -41,7 +57,7 @@ async function main(args) {
       capDocumentId: null
     },
     text,
-    fieldExtraction: { status: 'not_run', fields: [] }
+    fieldExtraction
   };
   console.log(JSON.stringify(result, null, 2));
 }
