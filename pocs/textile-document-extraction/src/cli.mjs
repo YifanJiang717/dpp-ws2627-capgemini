@@ -1,17 +1,32 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { basename } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { extractPdfText } from './extract-pdf-text.mjs';
 import { extractStructured } from './extract-structured.mjs';
 import { mockExtractionProvider } from './mock-extraction-provider.mjs';
 import { ingestCase } from './ingest-case.mjs';
+import { extractCanonical } from './extract-canonical.mjs';
+import { ruleBasedCanonicalProvider } from './rule-based-canonical-provider.mjs';
 
 async function main(args) {
-  if (args[0] === '--case' && args.length === 2 && !args[1].startsWith('--')) {
+  const [mode, directory, dateFlag, evaluationAsOf] = args;
+  const rawCase = mode === '--case' && args.length === 2;
+  const structuredCase = mode === '--case-structured' &&
+    (args.length === 2 || (args.length === 4 && dateFlag === '--as-of' && evaluationAsOf));
+  if ((rawCase || structuredCase) && directory && !directory.startsWith('--')) {
     try {
-      console.log(JSON.stringify(await ingestCase(args[1]), null, 2));
+      const collection = await ingestCase(directory);
+      const path = resolve(directory);
+      const caseId = basename(path).toLowerCase() === 'uploaded_documents'
+        ? basename(dirname(path))
+        : basename(path);
+      const result = structuredCase
+        ? await extractCanonical(collection, ruleBasedCanonicalProvider, { caseId, evaluationAsOf })
+        : collection;
+      console.log(JSON.stringify(result, null, 2));
     } catch (error) {
-      console.error(`Could not ingest case: ${error.message}`);
+      const action = structuredCase ? 'extract structured case' : 'ingest case';
+      console.error(`Could not ${action}: ${error.message}`);
       process.exitCode = 1;
     }
     return;
@@ -22,6 +37,7 @@ async function main(args) {
   if (paths.length !== 1 || args.length !== paths.length + Number(structured) || paths[0].startsWith('--')) {
     console.error('Usage: node src/cli.mjs [--structured] <local-pdf-path>');
     console.error('       node src/cli.mjs --case <uploaded-documents-directory>');
+    console.error('       node src/cli.mjs --case-structured <uploaded-documents-directory> [--as-of YYYY-MM-DD]');
     process.exitCode = 2;
     return;
   }

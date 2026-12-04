@@ -8,6 +8,7 @@ const teamContract = new URL('../fixtures/team-samples/Sample_Cases/', import.me
 const schema = JSON.parse(readFileSync(new URL('Extraction_Schema.json', teamContract), 'utf8'));
 const catalog = JSON.parse(readFileSync(new URL('Extraction_Fields.json', teamContract), 'utf8'));
 const fields = new Map(catalog.map((field) => [field.field_path, field]));
+export const canonicalFieldPaths = Object.freeze([...fields.keys()]);
 const ajv = new Ajv({ allErrors: true, strictTypes: false });
 addFormats(ajv);
 const validateSchema = ajv.compile(schema);

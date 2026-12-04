@@ -1,6 +1,6 @@
 # Textile supplier PDF extraction
 
-This standalone proof of concept reads a local PDF or a case directory and writes JSON to stdout. The single-PDF mode can optionally extract 13 textile attributes with a local mock provider. Case ingestion collects the original PDF text layers and parsed JSON records for later extraction. It requires no running DPP services, database, or API credentials.
+This standalone proof of concept reads a local PDF or a case directory and writes JSON to stdout. Single-PDF mode can optionally extract 13 textile attributes. Case mode can emit intermediate ingestion records or canonical v1.0.0 observations from the uploaded PDFs and JSON. It requires no running DPP services, database, or API credentials.
 
 ## Windows PowerShell
 
@@ -78,7 +78,7 @@ On the supplied PDF, structured mode produces 12 extracted fields and one missin
 
 ## Team canonical extraction v1.0.0
 
-The team [Draft-07 schema](fixtures/team-samples/Sample_Cases/Extraction_Schema.json) and [52-field catalog](fixtures/team-samples/Sample_Cases/Extraction_Fields.json) are the target contract for future extraction. The existing CLI, mock, and v0.1.0 validator continue to support the original 13-field proof of concept. The canonical validator is available as a separate module. The CLI currently produces v0.1.0 output.
+The team [Draft-07 schema](fixtures/team-samples/Sample_Cases/Extraction_Schema.json) and [52-field catalog](fixtures/team-samples/Sample_Cases/Extraction_Fields.json) define the contract for `--case-structured`. The original CLI modes, mock, and v0.1.0 validator continue to support the 13-field proof of concept.
 
 | Area | Preliminary v0.1.0 | Team v1.0.0 |
 |---|---|---|
@@ -100,7 +100,7 @@ Some preliminary concepts need mapping decisions. The canonical catalog distingu
 - The field catalog defines a type and allowed scopes per path. The schema constrains types for selected fields and uses a shared scope enum. The validator applies the catalog definitions alongside the schema. For example, the schema applies a date format to `lab.issue_date` and `batch.production_date`, while `certificate.issue_date` has only the catalog's string type.
 - Cases 02 and 04 contain conflicting `material.composition` observations for the same material reference. Each observation retains its source, value, and unreviewed state.
 
-The canonical validator checks provenance references and structure. PDF quote and page-count verification against physical files is covered by the fixture tests. Canonical extraction generation, OCR for scanned sources, and provider integration are future work. Compliance assessment and data-quality rules are outside this module.
+The canonical validator checks provenance references and structure. The extraction runner checks PDF quotes and JSON locators against the ingested content, and the fixture tests verify PDF page counts from the original files. Compliance assessment and data-quality rules are outside this module.
 
 Run the full suite from the repository root in PowerShell.
 
@@ -129,7 +129,7 @@ node .\src\cli.mjs --case .\fixtures\team-samples\Sample_Cases\Case_04\Uploaded_
 node .\src\cli.mjs --case .\fixtures\team-samples\Sample_Cases\Case_06\Uploaded_Documents
 ```
 
-`ingestCase(directory)` in `src/ingest-case.mjs` returns the same intermediate object as the CLI. Its markers are `kind: "document_ingestion"` and `ingestion_version: "1.0.0"`. Canonical extraction observations are a separate deliverable. The module reads direct, regular PDF and JSON files in filename order, ignoring subdirectories, symlinks, and other extensions. It rejects `Expected_Results` as an input directory.
+`ingestCase(directory)` in `src/ingest-case.mjs` returns the intermediate object used by `--case` and passed to the canonical extraction runner. Its markers are `kind: "document_ingestion"` and `ingestion_version: "1.0.0"`. The module reads direct, regular PDF and JSON files in filename order, ignoring subdirectories, symlinks, and other extensions. It rejects `Expected_Results` as an input directory.
 
 The following abbreviated example uses a readable PDF from Case 01. The page text and hash are shortened here. Runtime output contains the complete values.
 
@@ -168,4 +168,63 @@ A recognized first-page PDF heading determines the role when it identifies a sin
 
 `missing_roles` lists the six supported roles that are absent from the upload, including the laboratory report in Case 04. A file with a recognized name can account for a role even if processing fails. Review each document's status for `ok`, `ocr_required`, `invalid_json`, `pdf_error`, or `read_error`. Per-file errors leave the collection available and the CLI exits successfully if it can read the directory. A missing or unreadable directory makes the CLI exit with code 1.
 
-Case 06's certificate retains its page with empty text and reports `ocr_required`. The POC uses the absence of selectable text on every page as a scan heuristic, so blank or vector-only PDFs can receive the same status, and a mixed PDF with selectable text on at least one page is classified as digital. Roles and source IDs depend on the supported English headings, labels, and filenames. OCR, general layout analysis, and canonical observation generation are future work.
+Case 06's certificate retains its page with empty text and reports `ocr_required`. The POC uses the absence of selectable text on every page as a scan heuristic, so blank or vector-only PDFs can receive the same status, and a mixed PDF with selectable text on at least one page is classified as digital. Roles and source IDs depend on the supported English headings, labels, and filenames. OCR and general layout analysis are future work.
+
+## Canonical structured extraction from a case
+
+From the repository root in PowerShell:
+
+```powershell
+Set-Location .\pocs\textile-document-extraction
+npm.cmd ci --cache .npm-cache
+npm.cmd test
+foreach ($number in '01','02','03','04','05','06') {
+  node .\src\cli.mjs --case-structured ".\fixtures\team-samples\Sample_Cases\Case_$number\Uploaded_Documents" --as-of 2026-12-02
+}
+```
+
+`--as-of` pins the evaluation date for reproducible output. Its default is today's UTC date. The CLI derives the case ID from the parent of `Uploaded_Documents`, or from the directory name for other upload folders. The team schema requires synthetic metadata, so this mode is for synthetic uploads. Use `--case` for ingestion diagnostics if a file's metadata cannot be represented in the canonical schema.
+
+`extractCanonical(collection, provider, { caseId, evaluationAsOf })` in `src/extract-canonical.mjs` accepts a provider whose synchronous or asynchronous `extract(collection)` method returns source-linked observations. The runner adds deterministic UUIDs and the `unreviewed` review state, constructs document metadata, derives missing fields and target context, and validates the result with the existing schema, catalog, and source checks. The provider reads ingested PDF pages and JSON records. Expected results and the OCR transcript are used only as fixture artifacts. The case pipeline has no external calls.
+
+The rule-based provider produces all 52 catalog fields across the six cases. It recognizes product, variant and batch declarations in product specifications, material and delivery declarations in supplier PDFs, certificate issuer and validity claims, lab scope and measurements, label and BOM declarations, and structured BOM lines, scope and traceability. Each observation retains its source and scope. Conflicts stay as independent claims. The derived target uses a value only when the relevant identity observations agree, and otherwise uses null. The `missing_fields` list contains catalog paths without a present observation, including paths supported only by `not_supplied` evidence. It excludes the nine out-of-catalog missing paths in the team fixtures.
+
+The following is an abbreviated Case 03 observation. The source quote spans the result and reported uncertainty on the same PDF page.
+
+```json
+{
+  "field_path": "lab.result",
+  "value_state": "present",
+  "normalized_value": { "qualifier": "eq", "value": "0.080", "unit": "g/kg", "uncertainty": "0.002" },
+  "raw_value": "0.080 g/kg",
+  "scope": { "level": "laboratory_sample", "reference": "MAIN-FABRIC-03" },
+  "evidence_kind": "reported_test_result",
+  "review_state": "unreviewed",
+  "source": {
+    "document_id": "DEMO-LAB-003",
+    "filename": "04_laboratory_test_report.pdf",
+    "page": 2,
+    "locator": null,
+    "quote": "Result 0.080 g/kg\nResult qualifier Quantified\nLOQ 5 mg/kg\nExpanded uncertainty +/- 0.002 g/kg; k=2"
+  }
+}
+```
+
+### Fixture comparison
+
+The tests compare normalized values, value state, document IDs and filenames, page or locator, and scope. They check exact PDF quotes separately against the input text and ignore generated UUID differences.
+
+| Case | Present fields out of 52 | Matched observations | Missing expected | Incorrect against expected | Additional |
+|---|---:|---:|---:|---:|---:|
+| 01 | 50 | 53 | 0 | 1 | 7 |
+| 02 | 51 | 53 | 0 | 1 | 7 |
+| 03 | 49 | 53 | 0 | 1 | 7 |
+| 04 | 37 | 42 | 0 | 1 | 7 |
+| 05 | 51 | 53 | 0 | 1 | 7 |
+| 06 | 44 | 46 | 7 | 0 | 7 |
+
+- In Cases 01–05, the fixture records the absence of a label animal-origin statement as `false`. The provider records a silent complete proof as `not_supplied` and reserves `false` for an explicit negative statement.
+- Case 06 retains the scanned certificate's metadata and original hash under a generated document ID. Its seven expected certificate observations require a readable source or OCR. The laboratory result remains `lt` at `10 mg/kg` with null uncertainty.
+- The seven additional observations per case come from the supplier's fabric reference and BOM records for product model, SKU, batch, completeness, weight, and non-textile animal-origin components. Case 04 retains both the 95/5 and 95/4 composition claims, and missing lab evidence produces no lab observations.
+
+The provider handles the sample documents' English labels and JSON shape. Arbitrary layouts, unlabeled values, unsupported measurements, and cross-page uncertainty can require another provider. Lab units stay as declared, and the provider records uncertainty numerically when it can link a single same-page value in the result's unit. Other uncertainty wording stays in the source quote where available. OCR and LLM integration remain future work.
