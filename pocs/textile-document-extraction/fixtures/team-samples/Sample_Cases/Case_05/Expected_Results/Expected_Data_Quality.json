@@ -1,0 +1,73 @@
+{
+  "case_id": "case_05",
+  "ruleset_id": "TEXTILE-DATA-QUALITY-CHECKS",
+  "evaluation_as_of": "2026-12-02",
+  "assessment_kind": "data_quality",
+  "results": [
+    {
+      "outcome": "met",
+      "reason": "Agreed profile fields have source values.",
+      "evidence_observation_ids": [
+        "54fa8320-a5d8-5bd5-bda5-932a24b0c99e",
+        "65be2949-f7ee-56ab-97ce-b5566de093d5",
+        "d159d146-5b16-5667-bfd3-54f84dbb4a94",
+        "d4ad6da4-d0b5-522d-a981-a7a6b36c4469",
+        "53298833-7629-5027-ad28-cba8cc9ba29a",
+        "c244450d-9928-5476-960e-e5ebf5f05ba5",
+        "57ee6dfc-2f94-5094-8c30-193c4d9ad43a",
+        "d7b6ecd4-db5f-5d70-b083-89a29b249a61"
+      ],
+      "check_id": "DQ-01"
+    },
+    {
+      "outcome": "met",
+      "reason": "Supplied composition percentages are numeric, within range, unique by fibre and total 100.",
+      "evidence_observation_ids": [
+        "57ee6dfc-2f94-5094-8c30-193c4d9ad43a",
+        "d7b6ecd4-db5f-5d70-b083-89a29b249a61",
+        "b80904ad-8edd-58cb-a072-84a6f582cdfa"
+      ],
+      "check_id": "DQ-02"
+    },
+    {
+      "outcome": "met",
+      "reason": "At least two same-material declarations agree.",
+      "evidence_observation_ids": [
+        "57ee6dfc-2f94-5094-8c30-193c4d9ad43a",
+        "d7b6ecd4-db5f-5d70-b083-89a29b249a61"
+      ],
+      "check_id": "DQ-03"
+    },
+    {
+      "outcome": "met",
+      "reason": "Present evidence scopes connect to the target; absent lab evidence is handled by TCB-C01.",
+      "evidence_observation_ids": [
+        "46b82b53-3a27-5f34-8111-f99f454530dd",
+        "4b48cde0-a49b-536b-9358-fa1b370a907b",
+        "c244450d-9928-5476-960e-e5ebf5f05ba5",
+        "a3638e72-63b3-5111-8818-6be0a5195107",
+        "8911e1b2-e7c3-5a29-9db2-868058daabc0",
+        "53298833-7629-5027-ad28-cba8cc9ba29a",
+        "6b6aef5f-c213-58d1-bdb5-8e987180b104",
+        "16a45974-d752-5656-ad1a-fb8312c62013",
+        "9a70c25a-8b28-5d1e-a31a-513a330cf4b3",
+        "26e0b1e8-66bc-5212-9184-7be6741b2fa7",
+        "fc400fc4-13dc-5e62-b162-cd2a7eaf0d01",
+        "6243e07b-ed4a-51e8-bda6-f3c7716ee963",
+        "fbaadc79-3183-5c41-9e32-e78540405df6",
+        "6ffb42eb-8e5a-5788-a7d1-9a5482c9b5c5"
+      ],
+      "check_id": "DQ-04"
+    },
+    {
+      "outcome": "met",
+      "reason": "Stated dates checked; no expiry invented for laboratory reports.",
+      "evidence_observation_ids": [
+        "ae90067c-1b54-55eb-a278-692fb0a3cb51",
+        "73b811ca-b415-5e48-856c-a03c4d959e49",
+        "b9391300-f985-575e-952e-3150c0ff90bb"
+      ],
+      "check_id": "DQ-05"
+    }
+  ]
+}

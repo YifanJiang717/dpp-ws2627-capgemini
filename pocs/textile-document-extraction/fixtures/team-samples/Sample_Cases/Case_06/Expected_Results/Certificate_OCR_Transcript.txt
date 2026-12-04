@@ -1,0 +1,32 @@
+SYNTHETIC / DEMO ONLY - NO REAL TEST OR CERTIFICATION
+DEMO-CERT-006 | Fictional organisations and results
+Page 1
+Material quality certificate
+DEMO Material Quality Program | Fictional scheme
+Certificate number
+DEMO-CERT-006
+Issuing office
+Example Verification Office (fictional)
+Scheme
+DEMO Material Quality Program - fictional training scheme
+Certificate holder
+Example Fibre Supply (fictional)
+Material family covered
+DEMO-FAMILY-06
+Covered fabric article
+DEMO-FAB-06
+Issue date
+2026-09-01
+Valid from
+2026-09-01
+Valid until
+2027-09-30
+Scope
+Material family and listed fabric article; not an individual garment
+batch
+This fictional certificate records a simulated material identity and supply-process review.
+No numerical formaldehyde, azo amine, NPE, PFHxA or SVHC results are certified. It does not certify
+the finished garment, recycled percentage or overall EU legal compliance.
+There is no accreditation, real certification mark, seal or signature.
+No physical test, accreditation, audit or commercial certification was performed. All values are invented for software
+testing.

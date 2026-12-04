@@ -1,0 +1,572 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:dpp:canonical-extraction:1.0.0",
+  "title": "Expected textile document extraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "synthetic",
+    "evaluation_as_of",
+    "documents",
+    "observations",
+    "missing_fields",
+    "context"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "synthetic": {
+      "const": true
+    },
+    "evaluation_as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "context": {
+      "type": "object",
+      "required": [
+        "declared_target"
+      ],
+      "properties": {
+        "declared_target": {
+          "type": "object",
+          "description": "Target identity derived from selected product/BOM context; preserve nulls. Not a legal-compliance answer."
+        }
+      },
+      "additionalProperties": false
+    },
+    "missing_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "document_id",
+          "filename",
+          "role",
+          "media_type",
+          "synthetic",
+          "modality",
+          "sha256",
+          "pages"
+        ],
+        "properties": {
+          "document_id": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "product_specification",
+              "supplier_declaration",
+              "quality_certificate",
+              "laboratory_report",
+              "label_artwork",
+              "bom_delivery"
+            ]
+          },
+          "media_type": {
+            "enum": [
+              "application/pdf",
+              "application/json"
+            ]
+          },
+          "synthetic": {
+            "const": true
+          },
+          "modality": {
+            "enum": [
+              "digital_text",
+              "scanned_image",
+              "structured"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "pages": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "observation_id",
+          "field_path",
+          "value_state",
+          "normalized_value",
+          "raw_value",
+          "scope",
+          "evidence_kind",
+          "review_state",
+          "source"
+        ],
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "field_path": {
+            "type": "string",
+            "enum": [
+              "batch.garment_origin",
+              "batch.number",
+              "batch.production_date",
+              "bom.complete",
+              "bom.has_non_textile_animal_part",
+              "bom.lines",
+              "certificate.family",
+              "certificate.issue_date",
+              "certificate.issuer",
+              "certificate.material_ref",
+              "certificate.number",
+              "certificate.valid_from",
+              "certificate.valid_until",
+              "lab.analyte",
+              "lab.basis",
+              "lab.garment_batch",
+              "lab.homogeneous_material_id",
+              "lab.issue_date",
+              "lab.issuer",
+              "lab.loq",
+              "lab.material_lot",
+              "lab.material_ref",
+              "lab.method",
+              "lab.result",
+              "label.animal_origin_statement",
+              "label.composition",
+              "label.pure_fibre_claim",
+              "label.text",
+              "manufacturer.name",
+              "material.composition",
+              "material.consumption",
+              "material.family",
+              "material.homogeneous_material_id",
+              "material.intentional_blend",
+              "material.lot",
+              "material.origin",
+              "material.recycled_content_pct",
+              "material.reference",
+              "product.brand",
+              "product.care_instructions",
+              "product.category",
+              "product.finished_weight",
+              "product.market",
+              "product.model",
+              "product.name",
+              "supplier.name",
+              "supply.garment_batch",
+              "supply.material_lot",
+              "supply.material_ref",
+              "variant.color",
+              "variant.size",
+              "variant.sku"
+            ]
+          },
+          "value_state": {
+            "enum": [
+              "present",
+              "not_supplied"
+            ]
+          },
+          "normalized_value": {
+            "type": [
+              "object",
+              "array",
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "raw_value": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "object",
+            "required": [
+              "level",
+              "reference"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "level": {
+                "enum": [
+                  "product",
+                  "variant",
+                  "batch",
+                  "material",
+                  "certificate",
+                  "laboratory_sample",
+                  "label"
+                ]
+              },
+              "reference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "evidence_kind": {
+            "enum": [
+              "manufacturer_declaration",
+              "supplier_declaration",
+              "certificate_claim",
+              "reported_test_result",
+              "structured_supplier_record"
+            ]
+          },
+          "review_state": {
+            "const": "unreviewed"
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "document_id",
+              "filename",
+              "page",
+              "locator",
+              "quote"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "document_id": {
+                "type": "string"
+              },
+              "filename": {
+                "type": "string"
+              },
+              "page": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "locator": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "field_path": {
+                  "enum": [
+                    "material.composition",
+                    "label.composition"
+                  ]
+                }
+              },
+              "required": [
+                "field_path"
+              ]
+            },
+            "then": {
+              "properties": {
+                "normalized_value": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "fibre_code",
+                      "weight_pct"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "fibre_code": {
+                        "type": "string"
+                      },
+                      "weight_pct": {
+                        "type": "string",
+                        "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "field_path": {
+                  "enum": [
+                    "lab.result"
+                  ]
+                }
+              },
+              "required": [
+                "field_path"
+              ]
+            },
+            "then": {
+              "properties": {
+                "normalized_value": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "qualifier",
+                    "value",
+                    "unit",
+                    "uncertainty"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "qualifier": {
+                      "enum": [
+                        "eq",
+                        "lt"
+                      ]
+                    },
+                    "value": {
+                      "type": "string",
+                      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "uncertainty": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "field_path": {
+                  "enum": [
+                    "lab.loq",
+                    "material.consumption",
+                    "product.finished_weight"
+                  ]
+                }
+              },
+              "required": [
+                "field_path"
+              ]
+            },
+            "then": {
+              "properties": {
+                "normalized_value": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "value",
+                    "unit"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "field_path": {
+                  "enum": [
+                    "bom.complete",
+                    "bom.has_non_textile_animal_part",
+                    "label.animal_origin_statement",
+                    "material.intentional_blend"
+                  ]
+                }
+              },
+              "required": [
+                "field_path"
+              ]
+            },
+            "then": {
+              "properties": {
+                "normalized_value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "field_path": {
+                  "enum": [
+                    "certificate.valid_from",
+                    "certificate.valid_until",
+                    "lab.issue_date",
+                    "batch.production_date"
+                  ]
+                }
+              },
+              "required": [
+                "field_path"
+              ]
+            },
+            "then": {
+              "properties": {
+                "normalized_value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "field_path": {
+                  "enum": [
+                    "material.recycled_content_pct"
+                  ]
+                }
+              },
+              "required": [
+                "field_path"
+              ]
+            },
+            "then": {
+              "properties": {
+                "normalized_value": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "value_state": {
+                  "const": "not_supplied"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "normalized_value": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "value_state": {
+                  "const": "present"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "normalized_value": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "field_path": {
+                  "const": "bom.lines"
+                }
+              },
+              "required": [
+                "field_path"
+              ]
+            },
+            "then": {
+              "properties": {
+                "normalized_value": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

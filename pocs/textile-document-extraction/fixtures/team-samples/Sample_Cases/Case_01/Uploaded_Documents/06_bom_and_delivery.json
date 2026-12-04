@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "document_id": "DEMO-BOM-001",
+  "product_model": "DEMO-TEE-01",
+  "sku": "DEMO-TEE-01-BLUE-M",
+  "garment_batch": "GAR-202611-B01",
+  "material_ref": "DEMO-FAB-01",
+  "supplier_material_lot": "FAB-202611-01",
+  "finished_garment_mass": {
+    "value": "200",
+    "unit": "g"
+  },
+  "components": [
+    {
+      "line": "10",
+      "material_reference": "DEMO-FAB-01",
+      "homogeneous_material_id": "MAIN-FABRIC-01",
+      "quantity": "0.20",
+      "unit": "kg",
+      "basis": "per_finished_garment",
+      "is_textile": true,
+      "non_textile_animal_origin": false
+    }
+  ],
+  "scope_statement": "Complete component list for this synthetic product",
+  "source_note": "Fictional structured supplier delivery and BOM data. Not an assessment result."
+}

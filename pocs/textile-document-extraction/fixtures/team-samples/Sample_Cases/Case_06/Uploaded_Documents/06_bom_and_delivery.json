@@ -1,0 +1,36 @@
+{
+  "synthetic": true,
+  "document_id": "DEMO-BOM-006",
+  "product_model": "DEMO-TOP-06",
+  "sku": "DEMO-TOP-06-BLUE-M",
+  "garment_batch": "GAR-202611-B06",
+  "material_ref": "DEMO-FAB-06",
+  "supplier_material_lot": "FAB-202611-06",
+  "finished_garment_mass": {
+    "value": "201",
+    "unit": "g"
+  },
+  "components": [
+    {
+      "line": "10",
+      "material_reference": "DEMO-FAB-06",
+      "homogeneous_material_id": "MAIN-FABRIC-06",
+      "quantity": "0.20",
+      "unit": "kg",
+      "basis": "per_finished_garment",
+      "is_textile": true,
+      "non_textile_animal_origin": false
+    },
+    {
+      "line": "20",
+      "material_reference": "DEMO-LEATHER-06",
+      "quantity": "1",
+      "unit": "g",
+      "basis": "per_finished_garment",
+      "is_textile": false,
+      "non_textile_animal_origin": true
+    }
+  ],
+  "scope_statement": "Complete component list for this synthetic product",
+  "source_note": "Fictional structured supplier delivery and BOM data. Not an assessment result."
+}

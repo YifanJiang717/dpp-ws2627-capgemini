@@ -1,0 +1,74 @@
+{
+  "case_id": "case_03",
+  "baseline_id": "TEXTILE-COMPLIANCE-BASELINE",
+  "evaluation_as_of": "2026-12-02",
+  "assessment_kind": "selected_legal_compliance",
+  "results": [
+    {
+      "rule_id": "TCB-L01",
+      "applicability": "not_applicable",
+      "outcome": "not_applicable",
+      "reason": "No pure-fibre claim in the complete label proof.",
+      "evidence_observation_ids": [
+        "83446742-f2f3-50ba-8366-0fc7fdc4adad",
+        "d700ca0a-373b-5dc5-8f35-5b3e533394d8",
+        "282f7f7c-7782-5ec8-83a3-6552914c0948",
+        "af7f1bd2-4108-565b-a509-b8c17dc7d15a"
+      ],
+      "related_data_quality_check_ids": [
+        "DQ-02",
+        "DQ-03"
+      ]
+    },
+    {
+      "rule_id": "TCB-L02",
+      "applicability": "not_applicable",
+      "outcome": "not_applicable",
+      "reason": "Complete component declaration states no non-textile animal-origin parts.",
+      "evidence_observation_ids": [
+        "5fccdd05-5f47-5a84-b075-d56755a82e7f",
+        "396a3fa0-49bf-5744-a79a-7de83a162d1e",
+        "83446742-f2f3-50ba-8366-0fc7fdc4adad"
+      ],
+      "related_data_quality_check_ids": []
+    },
+    {
+      "rule_id": "TCB-L03",
+      "applicability": "applicable",
+      "outcome": "gap_identified",
+      "reason": "The complete label proof omits its fibre-composition statement.",
+      "evidence_observation_ids": [
+        "b4c53ccc-afdc-53d7-9baa-62c1026d6b9b",
+        "83446742-f2f3-50ba-8366-0fc7fdc4adad"
+      ],
+      "related_data_quality_check_ids": [
+        "DQ-02"
+      ]
+    },
+    {
+      "rule_id": "TCB-C01",
+      "applicability": "applicable",
+      "outcome": "gap_identified",
+      "reason": "Normalized result 80.000 +/- 2.000 mg/kg; test decision policy against the >=75 prohibition boundary.",
+      "evidence_observation_ids": [
+        "b4c53ccc-afdc-53d7-9baa-62c1026d6b9b",
+        "77b4a95b-6d8f-5568-a9e0-21ba99086849",
+        "46d7d525-7204-545f-8abf-d24570f3bff7",
+        "700195ee-4781-5554-b004-c01856b2ee8c",
+        "407fc1d7-a962-5f6f-a601-ba8df9bed8c4",
+        "954ae209-c9ee-5a07-a920-c0d78d87fe47",
+        "5103450d-9f5f-5697-aa80-4441ee4f2ece",
+        "0bf286d1-87bf-51f5-80d8-abc60ca8f0ce",
+        "f6adf602-df57-538c-bc7b-854273a04bcb",
+        "9c9bcb1a-2928-5ecf-95ca-95b9877466a2",
+        "bacb1769-6e3b-53fd-95c5-7a7dc5e349e3",
+        "1685e573-77b7-502c-b595-19bacf926c12"
+      ],
+      "related_data_quality_check_ids": [
+        "DQ-04",
+        "DQ-05"
+      ]
+    }
+  ],
+  "overall_legal_compliance": "not_assessed"
+}

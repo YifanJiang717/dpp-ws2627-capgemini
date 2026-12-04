@@ -1,1 +1,3 @@
 *.pdf binary
+# The team extraction fixtures hash the original uploaded JSON bytes.
+fixtures/team-samples/Sample_Cases/Case_*/Uploaded_Documents/*.json -text

@@ -1,0 +1,568 @@
+[
+  {
+    "field_path": "batch.garment_origin",
+    "value_type": "string",
+    "scope_levels": [
+      "batch"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "batch.number",
+    "value_type": "string",
+    "scope_levels": [
+      "batch"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": [
+      "DQ-01",
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "batch.production_date",
+    "value_type": "string",
+    "scope_levels": [
+      "batch"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "bom.complete",
+    "value_type": "boolean",
+    "scope_levels": [
+      "product"
+    ],
+    "compliance_rule_ids": [
+      "TCB-L02"
+    ],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "bom.has_non_textile_animal_part",
+    "value_type": "boolean",
+    "scope_levels": [
+      "product"
+    ],
+    "compliance_rule_ids": [
+      "TCB-L02"
+    ],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "bom.lines",
+    "value_type": "array",
+    "scope_levels": [
+      "variant"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "certificate.family",
+    "value_type": "string",
+    "scope_levels": [
+      "certificate"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": [
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "certificate.issue_date",
+    "value_type": "string",
+    "scope_levels": [
+      "certificate"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "certificate.issuer",
+    "value_type": "string",
+    "scope_levels": [
+      "certificate"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "certificate.material_ref",
+    "value_type": "string",
+    "scope_levels": [
+      "certificate"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": [
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "certificate.number",
+    "value_type": "string",
+    "scope_levels": [
+      "certificate"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "certificate.valid_from",
+    "value_type": "string",
+    "scope_levels": [
+      "certificate"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": [
+      "DQ-05"
+    ]
+  },
+  {
+    "field_path": "certificate.valid_until",
+    "value_type": "string",
+    "scope_levels": [
+      "certificate"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": [
+      "DQ-05"
+    ]
+  },
+  {
+    "field_path": "lab.analyte",
+    "value_type": "string",
+    "scope_levels": [
+      "laboratory_sample"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "lab.basis",
+    "value_type": "string",
+    "scope_levels": [
+      "laboratory_sample"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "lab.garment_batch",
+    "value_type": "string",
+    "scope_levels": [
+      "laboratory_sample"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": [
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "lab.homogeneous_material_id",
+    "value_type": "string",
+    "scope_levels": [
+      "laboratory_sample"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": [
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "lab.issue_date",
+    "value_type": "string",
+    "scope_levels": [
+      "laboratory_sample"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": [
+      "DQ-05"
+    ]
+  },
+  {
+    "field_path": "lab.issuer",
+    "value_type": "string",
+    "scope_levels": [
+      "laboratory_sample"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "lab.loq",
+    "value_type": "object",
+    "scope_levels": [
+      "laboratory_sample"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "lab.material_lot",
+    "value_type": "string",
+    "scope_levels": [
+      "laboratory_sample"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": [
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "lab.material_ref",
+    "value_type": "string",
+    "scope_levels": [
+      "laboratory_sample"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": [
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "lab.method",
+    "value_type": "string",
+    "scope_levels": [
+      "laboratory_sample"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "lab.result",
+    "value_type": "object",
+    "scope_levels": [
+      "laboratory_sample"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "label.animal_origin_statement",
+    "value_type": "boolean",
+    "scope_levels": [
+      "label"
+    ],
+    "compliance_rule_ids": [
+      "TCB-L02"
+    ],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "label.composition",
+    "value_type": "array",
+    "scope_levels": [
+      "label"
+    ],
+    "compliance_rule_ids": [
+      "TCB-L03"
+    ],
+    "data_quality_check_ids": [
+      "DQ-02"
+    ]
+  },
+  {
+    "field_path": "label.pure_fibre_claim",
+    "value_type": "string",
+    "scope_levels": [
+      "label"
+    ],
+    "compliance_rule_ids": [
+      "TCB-L01"
+    ],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "label.text",
+    "value_type": "string",
+    "scope_levels": [
+      "label"
+    ],
+    "compliance_rule_ids": [
+      "TCB-L01",
+      "TCB-L02",
+      "TCB-L03"
+    ],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "manufacturer.name",
+    "value_type": "string",
+    "scope_levels": [
+      "product"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "material.composition",
+    "value_type": "array",
+    "scope_levels": [
+      "material"
+    ],
+    "compliance_rule_ids": [
+      "TCB-L01"
+    ],
+    "data_quality_check_ids": [
+      "DQ-01",
+      "DQ-02",
+      "DQ-03"
+    ]
+  },
+  {
+    "field_path": "material.consumption",
+    "value_type": "object",
+    "scope_levels": [
+      "material"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "material.family",
+    "value_type": "string",
+    "scope_levels": [
+      "material"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": [
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "material.homogeneous_material_id",
+    "value_type": "string",
+    "scope_levels": [
+      "material"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": [
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "material.intentional_blend",
+    "value_type": "boolean",
+    "scope_levels": [
+      "material"
+    ],
+    "compliance_rule_ids": [
+      "TCB-L01"
+    ],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "material.lot",
+    "value_type": "string",
+    "scope_levels": [
+      "material"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "material.origin",
+    "value_type": "string",
+    "scope_levels": [
+      "material"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "material.recycled_content_pct",
+    "value_type": "string",
+    "scope_levels": [
+      "material"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "material.reference",
+    "value_type": "string",
+    "scope_levels": [
+      "material"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": [
+      "DQ-01",
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "product.brand",
+    "value_type": "string",
+    "scope_levels": [
+      "product"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "product.care_instructions",
+    "value_type": "string",
+    "scope_levels": [
+      "product"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "product.category",
+    "value_type": "string",
+    "scope_levels": [
+      "product"
+    ],
+    "compliance_rule_ids": [
+      "TCB-L03",
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": [
+      "DQ-01"
+    ]
+  },
+  {
+    "field_path": "product.finished_weight",
+    "value_type": "object",
+    "scope_levels": [
+      "product"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "product.market",
+    "value_type": "string",
+    "scope_levels": [
+      "product"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": [
+      "DQ-01"
+    ]
+  },
+  {
+    "field_path": "product.model",
+    "value_type": "string",
+    "scope_levels": [
+      "product"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": [
+      "DQ-01"
+    ]
+  },
+  {
+    "field_path": "product.name",
+    "value_type": "string",
+    "scope_levels": [
+      "product"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "supplier.name",
+    "value_type": "string",
+    "scope_levels": [
+      "material"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "supply.garment_batch",
+    "value_type": "string",
+    "scope_levels": [
+      "batch",
+      "material"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": [
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "supply.material_lot",
+    "value_type": "string",
+    "scope_levels": [
+      "material"
+    ],
+    "compliance_rule_ids": [
+      "TCB-C01"
+    ],
+    "data_quality_check_ids": [
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "supply.material_ref",
+    "value_type": "string",
+    "scope_levels": [
+      "material"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": [
+      "DQ-04"
+    ]
+  },
+  {
+    "field_path": "variant.color",
+    "value_type": "string",
+    "scope_levels": [
+      "variant"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "variant.size",
+    "value_type": "string",
+    "scope_levels": [
+      "variant"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": []
+  },
+  {
+    "field_path": "variant.sku",
+    "value_type": "string",
+    "scope_levels": [
+      "variant"
+    ],
+    "compliance_rule_ids": [],
+    "data_quality_check_ids": [
+      "DQ-01"
+    ]
+  }
+]

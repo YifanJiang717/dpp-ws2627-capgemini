@@ -1,0 +1,1224 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "case_01",
+  "synthetic": true,
+  "evaluation_as_of": "2026-12-02",
+  "documents": [
+    {
+      "document_id": "DEMO-SPEC-001",
+      "filename": "01_product_specification.pdf",
+      "role": "product_specification",
+      "media_type": "application/pdf",
+      "synthetic": true,
+      "modality": "digital_text",
+      "sha256": "74ef374e3ee0caf3728468049edd1bb71ab5c939cb70f2f1872940d056536a29",
+      "pages": 1
+    },
+    {
+      "document_id": "DEMO-MAT-001",
+      "filename": "02_supplier_material_declaration.pdf",
+      "role": "supplier_declaration",
+      "media_type": "application/pdf",
+      "synthetic": true,
+      "modality": "digital_text",
+      "sha256": "ea0a904ecb79f821435bc2ecaf359bbcd9ae112c9b18fec07f12ed9e455fed0c",
+      "pages": 1
+    },
+    {
+      "document_id": "DEMO-CERT-001",
+      "filename": "03_material_quality_certificate.pdf",
+      "role": "quality_certificate",
+      "media_type": "application/pdf",
+      "synthetic": true,
+      "modality": "digital_text",
+      "sha256": "3db8725285ac2112e0e793d1d0c4f2378d5eb66de74cc40774fff0c1e6bf9894",
+      "pages": 1
+    },
+    {
+      "document_id": "DEMO-LAB-001",
+      "filename": "04_laboratory_test_report.pdf",
+      "role": "laboratory_report",
+      "media_type": "application/pdf",
+      "synthetic": true,
+      "modality": "digital_text",
+      "sha256": "564a62e9d8b8d99b57a806acb9e95d11e361ec1e21a9e01362c13459b7bd5fb1",
+      "pages": 1
+    },
+    {
+      "document_id": "DEMO-LABEL-001",
+      "filename": "05_label_artwork_and_component_list.pdf",
+      "role": "label_artwork",
+      "media_type": "application/pdf",
+      "synthetic": true,
+      "modality": "digital_text",
+      "sha256": "425583a8b51b6ff9d4fe66410c33d57d38ea3698f053cfae0f1e675e0e827bed",
+      "pages": 1
+    },
+    {
+      "document_id": "DEMO-BOM-001",
+      "filename": "06_bom_and_delivery.json",
+      "role": "bom_delivery",
+      "media_type": "application/json",
+      "synthetic": true,
+      "modality": "structured",
+      "sha256": "a5950eccfcfe32f413e4bb0ac7783ab5eb93d647956d29e2172cc4c3af8ca33c",
+      "pages": null
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "073f7f7f-e14c-5dd3-98c0-37229364d83e",
+      "field_path": "product.model",
+      "value_state": "present",
+      "normalized_value": "DEMO-TEE-01",
+      "raw_value": "DEMO-TEE-01",
+      "scope": {
+        "level": "product",
+        "reference": "DEMO-TEE-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "DEMO-TEE-01"
+      }
+    },
+    {
+      "observation_id": "1a2e1127-b77a-58db-b368-09a975dae7ac",
+      "field_path": "variant.sku",
+      "value_state": "present",
+      "normalized_value": "DEMO-TEE-01-BLUE-M",
+      "raw_value": "DEMO-TEE-01-BLUE-M",
+      "scope": {
+        "level": "variant",
+        "reference": "DEMO-TEE-01-BLUE-M"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "DEMO-TEE-01-BLUE-M"
+      }
+    },
+    {
+      "observation_id": "e369792a-717b-5624-b561-baa065d4f829",
+      "field_path": "product.market",
+      "value_state": "present",
+      "normalized_value": "DE",
+      "raw_value": "Germany (DE)",
+      "scope": {
+        "level": "product",
+        "reference": "DEMO-TEE-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Germany (DE)"
+      }
+    },
+    {
+      "observation_id": "b79f4658-d510-55e0-bde1-ef6ae0f0e197",
+      "field_path": "product.category",
+      "value_state": "present",
+      "normalized_value": "adult_consumer_apparel",
+      "raw_value": "New adult consumer apparel; not PPE or medical device",
+      "scope": {
+        "level": "product",
+        "reference": "DEMO-TEE-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "New adult consumer apparel; not PPE or medical device"
+      }
+    },
+    {
+      "observation_id": "a1dffc22-02eb-5d33-9ebb-802e60f7dd18",
+      "field_path": "batch.number",
+      "value_state": "present",
+      "normalized_value": "GAR-202611-B01",
+      "raw_value": "GAR-202611-B01",
+      "scope": {
+        "level": "batch",
+        "reference": "GAR-202611-B01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "GAR-202611-B01"
+      }
+    },
+    {
+      "observation_id": "57a254dc-baf1-5d00-8ce1-640486e1b415",
+      "field_path": "batch.production_date",
+      "value_state": "present",
+      "normalized_value": "2026-11-20",
+      "raw_value": "2026-11-20",
+      "scope": {
+        "level": "batch",
+        "reference": "GAR-202611-B01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "2026-11-20"
+      }
+    },
+    {
+      "observation_id": "96c64eca-be25-5f47-bf77-7f367b05d588",
+      "field_path": "product.finished_weight",
+      "value_state": "present",
+      "normalized_value": {
+        "value": "200",
+        "unit": "g"
+      },
+      "raw_value": "200 g per item",
+      "scope": {
+        "level": "product",
+        "reference": "DEMO-TEE-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "200 g per item"
+      }
+    },
+    {
+      "observation_id": "f7e0dbc0-a83a-5e65-807f-de58e288eb48",
+      "field_path": "material.reference",
+      "value_state": "present",
+      "normalized_value": "DEMO-FAB-01",
+      "raw_value": "DEMO-FAB-01",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "DEMO-FAB-01"
+      }
+    },
+    {
+      "observation_id": "f7cc1886-a209-5424-b1b9-4c88059902db",
+      "field_path": "material.composition",
+      "value_state": "present",
+      "normalized_value": [
+        {
+          "fibre_code": "cotton",
+          "weight_pct": "95"
+        },
+        {
+          "fibre_code": "elastane",
+          "weight_pct": "5"
+        }
+      ],
+      "raw_value": "95% Cotton, 5% Elastane",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "95% Cotton, 5% Elastane"
+      }
+    },
+    {
+      "observation_id": "1e602e41-142e-5bd3-b377-34989cff25b4",
+      "field_path": "batch.garment_origin",
+      "value_state": "present",
+      "normalized_value": "PT",
+      "raw_value": "Portugal (PT)",
+      "scope": {
+        "level": "batch",
+        "reference": "GAR-202611-B01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Portugal (PT)"
+      }
+    },
+    {
+      "observation_id": "4d8cc461-ef90-5a88-a907-877525813a16",
+      "field_path": "product.care_instructions",
+      "value_state": "present",
+      "normalized_value": "Machine wash at 30 C. Do not bleach. Air dry.",
+      "raw_value": "Machine wash at 30 C. Do not bleach. Air dry.",
+      "scope": {
+        "level": "product",
+        "reference": "DEMO-TEE-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Machine wash at 30 C. Do not bleach. Air dry."
+      }
+    },
+    {
+      "observation_id": "c3068ff2-ba83-5119-8c38-31fe1d156628",
+      "field_path": "material.intentional_blend",
+      "value_state": "present",
+      "normalized_value": true,
+      "raw_value": "Elastane, where listed, is intentionally added for stretch.",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Elastane, where listed, is intentionally added for stretch."
+      }
+    },
+    {
+      "observation_id": "fe13bf68-7e14-5427-b48b-729f5fddb41b",
+      "field_path": "material.composition",
+      "value_state": "present",
+      "normalized_value": [
+        {
+          "fibre_code": "cotton",
+          "weight_pct": "95"
+        },
+        {
+          "fibre_code": "elastane",
+          "weight_pct": "5"
+        }
+      ],
+      "raw_value": "95% Cotton, 5% Elastane",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "supplier_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-MAT-001",
+        "filename": "02_supplier_material_declaration.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "95% Cotton, 5% Elastane"
+      }
+    },
+    {
+      "observation_id": "64da49ba-c81c-5939-b233-fec9689abb0b",
+      "field_path": "material.origin",
+      "value_state": "present",
+      "normalized_value": "TR",
+      "raw_value": "Turkey (TR)",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "supplier_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-MAT-001",
+        "filename": "02_supplier_material_declaration.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Turkey (TR)"
+      }
+    },
+    {
+      "observation_id": "b9cc229f-6323-5cff-bc72-7054610bdece",
+      "field_path": "material.consumption",
+      "value_state": "present",
+      "normalized_value": {
+        "value": "0.20",
+        "unit": "kg"
+      },
+      "raw_value": "0.20 kg per garment",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "supplier_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-MAT-001",
+        "filename": "02_supplier_material_declaration.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "0.20 kg per garment"
+      }
+    },
+    {
+      "observation_id": "e1857787-0cf1-5dbe-9bf7-b5da779acac1",
+      "field_path": "material.lot",
+      "value_state": "present",
+      "normalized_value": "FAB-202611-01",
+      "raw_value": "FAB-202611-01",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "supplier_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-MAT-001",
+        "filename": "02_supplier_material_declaration.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "FAB-202611-01"
+      }
+    },
+    {
+      "observation_id": "e4539dd9-ec82-570e-a976-479238ea93ed",
+      "field_path": "material.family",
+      "value_state": "present",
+      "normalized_value": "DEMO-FAMILY-01",
+      "raw_value": "DEMO-FAMILY-01",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "supplier_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-MAT-001",
+        "filename": "02_supplier_material_declaration.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "DEMO-FAMILY-01"
+      }
+    },
+    {
+      "observation_id": "74cc8c31-0697-502a-956f-f0a15c5eca16",
+      "field_path": "material.recycled_content_pct",
+      "value_state": "present",
+      "normalized_value": "20",
+      "raw_value": "20% of fabric mass; supplier-declared",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "supplier_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-MAT-001",
+        "filename": "02_supplier_material_declaration.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "20% of fabric mass; supplier-declared"
+      }
+    },
+    {
+      "observation_id": "a7e2f752-f79b-55a4-a3b6-f8e3f4d106fd",
+      "field_path": "supply.garment_batch",
+      "value_state": "present",
+      "normalized_value": "GAR-202611-B01",
+      "raw_value": "GAR-202611-B01",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "supplier_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-MAT-001",
+        "filename": "02_supplier_material_declaration.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "GAR-202611-B01"
+      }
+    },
+    {
+      "observation_id": "9a12c8a1-920f-5dba-b871-275ddfb18682",
+      "field_path": "certificate.number",
+      "value_state": "present",
+      "normalized_value": "DEMO-CERT-001",
+      "raw_value": "DEMO-CERT-001",
+      "scope": {
+        "level": "certificate",
+        "reference": "DEMO-CERT-001"
+      },
+      "evidence_kind": "certificate_claim",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-CERT-001",
+        "filename": "03_material_quality_certificate.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "DEMO-CERT-001"
+      }
+    },
+    {
+      "observation_id": "6cd24ee1-8a72-5539-9f12-2dabff8e39b2",
+      "field_path": "certificate.family",
+      "value_state": "present",
+      "normalized_value": "DEMO-FAMILY-01",
+      "raw_value": "DEMO-FAMILY-01",
+      "scope": {
+        "level": "certificate",
+        "reference": "DEMO-CERT-001"
+      },
+      "evidence_kind": "certificate_claim",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-CERT-001",
+        "filename": "03_material_quality_certificate.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "DEMO-FAMILY-01"
+      }
+    },
+    {
+      "observation_id": "15a10cfa-2dcf-560a-9bcd-86e720e81b65",
+      "field_path": "certificate.material_ref",
+      "value_state": "present",
+      "normalized_value": "DEMO-FAB-01",
+      "raw_value": "DEMO-FAB-01",
+      "scope": {
+        "level": "certificate",
+        "reference": "DEMO-CERT-001"
+      },
+      "evidence_kind": "certificate_claim",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-CERT-001",
+        "filename": "03_material_quality_certificate.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "DEMO-FAB-01"
+      }
+    },
+    {
+      "observation_id": "175ab603-472f-53e1-b13f-529faa9669ee",
+      "field_path": "certificate.valid_from",
+      "value_state": "present",
+      "normalized_value": "2026-09-01",
+      "raw_value": "2026-09-01",
+      "scope": {
+        "level": "certificate",
+        "reference": "DEMO-CERT-001"
+      },
+      "evidence_kind": "certificate_claim",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-CERT-001",
+        "filename": "03_material_quality_certificate.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "2026-09-01"
+      }
+    },
+    {
+      "observation_id": "36ef139e-ae15-5055-a5c2-917b052240a9",
+      "field_path": "certificate.valid_until",
+      "value_state": "present",
+      "normalized_value": "2027-09-30",
+      "raw_value": "2027-09-30",
+      "scope": {
+        "level": "certificate",
+        "reference": "DEMO-CERT-001"
+      },
+      "evidence_kind": "certificate_claim",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-CERT-001",
+        "filename": "03_material_quality_certificate.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "2027-09-30"
+      }
+    },
+    {
+      "observation_id": "4486efc8-a44c-561f-bc00-8706ec50d7da",
+      "field_path": "lab.material_ref",
+      "value_state": "present",
+      "normalized_value": "DEMO-FAB-01",
+      "raw_value": "DEMO-FAB-01",
+      "scope": {
+        "level": "laboratory_sample",
+        "reference": "MAIN-FABRIC-01"
+      },
+      "evidence_kind": "reported_test_result",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LAB-001",
+        "filename": "04_laboratory_test_report.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "DEMO-FAB-01"
+      }
+    },
+    {
+      "observation_id": "dbe3fe29-0ab0-5a88-bb4f-04ca018470f3",
+      "field_path": "lab.material_lot",
+      "value_state": "present",
+      "normalized_value": "FAB-202611-01",
+      "raw_value": "FAB-202611-01",
+      "scope": {
+        "level": "laboratory_sample",
+        "reference": "MAIN-FABRIC-01"
+      },
+      "evidence_kind": "reported_test_result",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LAB-001",
+        "filename": "04_laboratory_test_report.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "FAB-202611-01"
+      }
+    },
+    {
+      "observation_id": "04040d04-586e-5cbc-874a-1e3fc7de6dfb",
+      "field_path": "lab.garment_batch",
+      "value_state": "present",
+      "normalized_value": "GAR-202611-B01",
+      "raw_value": "GAR-202611-B01",
+      "scope": {
+        "level": "laboratory_sample",
+        "reference": "MAIN-FABRIC-01"
+      },
+      "evidence_kind": "reported_test_result",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LAB-001",
+        "filename": "04_laboratory_test_report.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "GAR-202611-B01"
+      }
+    },
+    {
+      "observation_id": "caa0efaa-d569-5da2-86ce-eebf55f05ac0",
+      "field_path": "lab.homogeneous_material_id",
+      "value_state": "present",
+      "normalized_value": "MAIN-FABRIC-01",
+      "raw_value": "MAIN-FABRIC-01",
+      "scope": {
+        "level": "laboratory_sample",
+        "reference": "MAIN-FABRIC-01"
+      },
+      "evidence_kind": "reported_test_result",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LAB-001",
+        "filename": "04_laboratory_test_report.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "MAIN-FABRIC-01"
+      }
+    },
+    {
+      "observation_id": "32cc843c-1899-59db-bea3-6f6fdbb64e5e",
+      "field_path": "lab.analyte",
+      "value_state": "present",
+      "normalized_value": "formaldehyde",
+      "raw_value": "Formaldehyde (CAS 50-00-0)",
+      "scope": {
+        "level": "laboratory_sample",
+        "reference": "MAIN-FABRIC-01"
+      },
+      "evidence_kind": "reported_test_result",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LAB-001",
+        "filename": "04_laboratory_test_report.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Formaldehyde (CAS 50-00-0)"
+      }
+    },
+    {
+      "observation_id": "95bb64cb-d0a5-5a6f-9b33-71a3ae5e9480",
+      "field_path": "lab.method",
+      "value_state": "present",
+      "normalized_value": "ISO 14184-1:2011",
+      "raw_value": "ISO 14184-1:2011 - reference only; not performed",
+      "scope": {
+        "level": "laboratory_sample",
+        "reference": "MAIN-FABRIC-01"
+      },
+      "evidence_kind": "reported_test_result",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LAB-001",
+        "filename": "04_laboratory_test_report.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "ISO 14184-1:2011 - reference only; not performed"
+      }
+    },
+    {
+      "observation_id": "184b6b37-8ebf-557a-8b0d-1f5f0fbad40f",
+      "field_path": "lab.result",
+      "value_state": "present",
+      "normalized_value": {
+        "qualifier": "eq",
+        "value": "20",
+        "unit": "mg/kg",
+        "uncertainty": "2"
+      },
+      "raw_value": "20 mg/kg",
+      "scope": {
+        "level": "laboratory_sample",
+        "reference": "MAIN-FABRIC-01"
+      },
+      "evidence_kind": "reported_test_result",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LAB-001",
+        "filename": "04_laboratory_test_report.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "20 mg/kg"
+      }
+    },
+    {
+      "observation_id": "b85794cf-1fae-50f7-9e14-f26061687ac7",
+      "field_path": "lab.loq",
+      "value_state": "present",
+      "normalized_value": {
+        "value": "5",
+        "unit": "mg/kg"
+      },
+      "raw_value": "5 mg/kg",
+      "scope": {
+        "level": "laboratory_sample",
+        "reference": "MAIN-FABRIC-01"
+      },
+      "evidence_kind": "reported_test_result",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LAB-001",
+        "filename": "04_laboratory_test_report.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "5 mg/kg"
+      }
+    },
+    {
+      "observation_id": "449d571f-bb5d-5d97-ad7e-cd368d082c0c",
+      "field_path": "lab.basis",
+      "value_state": "present",
+      "normalized_value": "homogeneous_main_fabric",
+      "raw_value": "mg or g per kg of the identified homogeneous main fabric",
+      "scope": {
+        "level": "laboratory_sample",
+        "reference": "MAIN-FABRIC-01"
+      },
+      "evidence_kind": "reported_test_result",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LAB-001",
+        "filename": "04_laboratory_test_report.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "mg or g per kg of the identified homogeneous main fabric"
+      }
+    },
+    {
+      "observation_id": "4b04c2e6-d4be-5e9e-a44d-9207740fa352",
+      "field_path": "lab.issue_date",
+      "value_state": "present",
+      "normalized_value": "2026-11-25",
+      "raw_value": "2026-11-25",
+      "scope": {
+        "level": "laboratory_sample",
+        "reference": "MAIN-FABRIC-01"
+      },
+      "evidence_kind": "reported_test_result",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LAB-001",
+        "filename": "04_laboratory_test_report.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "2026-11-25"
+      }
+    },
+    {
+      "observation_id": "63072289-8df0-532b-909e-4be59e8b38b4",
+      "field_path": "label.composition",
+      "value_state": "present",
+      "normalized_value": [
+        {
+          "fibre_code": "cotton",
+          "weight_pct": "95"
+        },
+        {
+          "fibre_code": "elastane",
+          "weight_pct": "5"
+        }
+      ],
+      "raw_value": "95% Cotton, 5% Elastane",
+      "scope": {
+        "level": "label",
+        "reference": "DEMO-LABEL-001"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LABEL-001",
+        "filename": "05_label_artwork_and_component_list.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "95% Cotton, 5% Elastane"
+      }
+    },
+    {
+      "observation_id": "68e57de1-9a95-57b1-ae02-addf06da33ba",
+      "field_path": "label.text",
+      "value_state": "present",
+      "normalized_value": "Textile component: 95% Cotton, 5% Elastane",
+      "raw_value": "Textile component: 95% Cotton, 5% Elastane",
+      "scope": {
+        "level": "label",
+        "reference": "DEMO-LABEL-001"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LABEL-001",
+        "filename": "05_label_artwork_and_component_list.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Textile component: 95% Cotton, 5% Elastane"
+      }
+    },
+    {
+      "observation_id": "be913f9c-f15d-5eb4-ab83-9c99980eb574",
+      "field_path": "label.pure_fibre_claim",
+      "value_state": "not_supplied",
+      "normalized_value": null,
+      "raw_value": "Textile component: 95% Cotton, 5% Elastane",
+      "scope": {
+        "level": "label",
+        "reference": "DEMO-LABEL-001"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LABEL-001",
+        "filename": "05_label_artwork_and_component_list.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Textile component: 95% Cotton, 5% Elastane"
+      }
+    },
+    {
+      "observation_id": "816cf89e-0b6c-54a5-9992-443659ad69c0",
+      "field_path": "bom.complete",
+      "value_state": "present",
+      "normalized_value": true,
+      "raw_value": "Complete component list for this synthetic product",
+      "scope": {
+        "level": "product",
+        "reference": "DEMO-TEE-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LABEL-001",
+        "filename": "05_label_artwork_and_component_list.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Complete component list for this synthetic product"
+      }
+    },
+    {
+      "observation_id": "56573412-de89-5c9f-97c4-cb371cfed1fc",
+      "field_path": "bom.has_non_textile_animal_part",
+      "value_state": "present",
+      "normalized_value": false,
+      "raw_value": "No non-textile animal-origin parts",
+      "scope": {
+        "level": "product",
+        "reference": "DEMO-TEE-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LABEL-001",
+        "filename": "05_label_artwork_and_component_list.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "No non-textile animal-origin parts"
+      }
+    },
+    {
+      "observation_id": "95929283-49e9-5d6d-acba-1e8dba6b005d",
+      "field_path": "label.animal_origin_statement",
+      "value_state": "present",
+      "normalized_value": false,
+      "raw_value": "Textile component: 95% Cotton, 5% Elastane",
+      "scope": {
+        "level": "label",
+        "reference": "DEMO-LABEL-001"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LABEL-001",
+        "filename": "05_label_artwork_and_component_list.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Textile component: 95% Cotton, 5% Elastane"
+      }
+    },
+    {
+      "observation_id": "2d689377-6e9b-55a3-9f52-cb1e2e11f4fc",
+      "field_path": "supply.material_lot",
+      "value_state": "present",
+      "normalized_value": "FAB-202611-01",
+      "raw_value": "FAB-202611-01",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "structured_supplier_record",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-BOM-001",
+        "filename": "06_bom_and_delivery.json",
+        "page": null,
+        "locator": "/supplier_material_lot",
+        "quote": "FAB-202611-01"
+      }
+    },
+    {
+      "observation_id": "9af7af4e-1fc9-51f6-a839-1ee32c010ecd",
+      "field_path": "supply.material_ref",
+      "value_state": "present",
+      "normalized_value": "DEMO-FAB-01",
+      "raw_value": "DEMO-FAB-01",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "structured_supplier_record",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-BOM-001",
+        "filename": "06_bom_and_delivery.json",
+        "page": null,
+        "locator": "/material_ref",
+        "quote": "DEMO-FAB-01"
+      }
+    },
+    {
+      "observation_id": "8f40490c-775a-54ab-9bcb-cbb43b2c693d",
+      "field_path": "supply.garment_batch",
+      "value_state": "present",
+      "normalized_value": "GAR-202611-B01",
+      "raw_value": "GAR-202611-B01",
+      "scope": {
+        "level": "batch",
+        "reference": "GAR-202611-B01"
+      },
+      "evidence_kind": "structured_supplier_record",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-BOM-001",
+        "filename": "06_bom_and_delivery.json",
+        "page": null,
+        "locator": "/garment_batch",
+        "quote": "GAR-202611-B01"
+      }
+    },
+    {
+      "observation_id": "f06657b6-1a67-5a42-9399-57b9aa9f67e7",
+      "field_path": "material.homogeneous_material_id",
+      "value_state": "present",
+      "normalized_value": "MAIN-FABRIC-01",
+      "raw_value": "MAIN-FABRIC-01",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "structured_supplier_record",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-BOM-001",
+        "filename": "06_bom_and_delivery.json",
+        "page": null,
+        "locator": "/components/0/homogeneous_material_id",
+        "quote": "MAIN-FABRIC-01"
+      }
+    },
+    {
+      "observation_id": "eff4ddac-54ed-5ffa-b4a8-8be4ba6c89fe",
+      "field_path": "product.name",
+      "value_state": "present",
+      "normalized_value": "Adult textile top - ordinary consumer apparel",
+      "raw_value": "Adult textile top - ordinary consumer apparel",
+      "scope": {
+        "level": "product",
+        "reference": "DEMO-TEE-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Adult textile top - ordinary consumer apparel"
+      }
+    },
+    {
+      "observation_id": "77313fad-b815-5f3f-b874-f986faa1a8ce",
+      "field_path": "product.brand",
+      "value_state": "present",
+      "normalized_value": "Example Loom Studio (fictional)",
+      "raw_value": "Example Loom Studio (fictional)",
+      "scope": {
+        "level": "product",
+        "reference": "DEMO-TEE-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Example Loom Studio (fictional)"
+      }
+    },
+    {
+      "observation_id": "cc07f9cf-5c4b-596e-82ab-c5131e7e0f1d",
+      "field_path": "manufacturer.name",
+      "value_state": "present",
+      "normalized_value": "Example Loom Studio (fictional)",
+      "raw_value": "Example Loom Studio (fictional)",
+      "scope": {
+        "level": "product",
+        "reference": "DEMO-TEE-01"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Example Loom Studio (fictional)"
+      }
+    },
+    {
+      "observation_id": "059b22af-ab17-52bd-ae7f-76b49593b884",
+      "field_path": "variant.color",
+      "value_state": "present",
+      "normalized_value": "Blue",
+      "raw_value": "Blue / M",
+      "scope": {
+        "level": "variant",
+        "reference": "DEMO-TEE-01-BLUE-M"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Blue / M"
+      }
+    },
+    {
+      "observation_id": "42d619d9-18e8-51db-bfd1-838701417062",
+      "field_path": "variant.size",
+      "value_state": "present",
+      "normalized_value": "M",
+      "raw_value": "Blue / M",
+      "scope": {
+        "level": "variant",
+        "reference": "DEMO-TEE-01-BLUE-M"
+      },
+      "evidence_kind": "manufacturer_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-SPEC-001",
+        "filename": "01_product_specification.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Blue / M"
+      }
+    },
+    {
+      "observation_id": "ac4fbf33-0556-5198-b2b7-fe8dbc11d5fd",
+      "field_path": "supplier.name",
+      "value_state": "present",
+      "normalized_value": "Example Fibre Supply (fictional)",
+      "raw_value": "Example Fibre Supply (fictional)",
+      "scope": {
+        "level": "material",
+        "reference": "DEMO-FAB-01"
+      },
+      "evidence_kind": "supplier_declaration",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-MAT-001",
+        "filename": "02_supplier_material_declaration.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Example Fibre Supply (fictional)"
+      }
+    },
+    {
+      "observation_id": "b70be5b7-25a2-519d-968f-07f86ff06211",
+      "field_path": "certificate.issuer",
+      "value_state": "present",
+      "normalized_value": "Example Verification Office (fictional)",
+      "raw_value": "Example Verification Office (fictional)",
+      "scope": {
+        "level": "certificate",
+        "reference": "DEMO-CERT-001"
+      },
+      "evidence_kind": "certificate_claim",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-CERT-001",
+        "filename": "03_material_quality_certificate.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Example Verification Office (fictional)"
+      }
+    },
+    {
+      "observation_id": "88874df1-d2da-5020-bc0a-c7d6cb8d8c24",
+      "field_path": "certificate.issue_date",
+      "value_state": "present",
+      "normalized_value": "2026-09-01",
+      "raw_value": "2026-09-01",
+      "scope": {
+        "level": "certificate",
+        "reference": "DEMO-CERT-001"
+      },
+      "evidence_kind": "certificate_claim",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-CERT-001",
+        "filename": "03_material_quality_certificate.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "2026-09-01"
+      }
+    },
+    {
+      "observation_id": "abc4fe3a-2069-5ede-942b-954e5ec81ed6",
+      "field_path": "lab.issuer",
+      "value_state": "present",
+      "normalized_value": "Example Textile Test Lab (fictional)",
+      "raw_value": "Example Textile Test Lab (fictional)",
+      "scope": {
+        "level": "laboratory_sample",
+        "reference": "MAIN-FABRIC-01"
+      },
+      "evidence_kind": "reported_test_result",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-LAB-001",
+        "filename": "04_laboratory_test_report.pdf",
+        "page": 1,
+        "locator": null,
+        "quote": "Example Textile Test Lab (fictional)"
+      }
+    },
+    {
+      "observation_id": "e13eba6c-998c-50ab-af24-ef0b12e40158",
+      "field_path": "bom.lines",
+      "value_state": "present",
+      "normalized_value": [
+        {
+          "line": "10",
+          "material_reference": "DEMO-FAB-01",
+          "homogeneous_material_id": "MAIN-FABRIC-01",
+          "quantity": "0.20",
+          "unit": "kg",
+          "basis": "per_finished_garment",
+          "is_textile": true,
+          "non_textile_animal_origin": false
+        }
+      ],
+      "raw_value": "[{\"line\": \"10\", \"material_reference\": \"DEMO-FAB-01\", \"homogeneous_material_id\": \"MAIN-FABRIC-01\", \"quantity\": \"0.20\", \"unit\": \"kg\", \"basis\": \"per_finished_garment\", \"is_textile\": true, \"non_textile_animal_origin\": false}]",
+      "scope": {
+        "level": "variant",
+        "reference": "DEMO-TEE-01-BLUE-M"
+      },
+      "evidence_kind": "structured_supplier_record",
+      "review_state": "unreviewed",
+      "source": {
+        "document_id": "DEMO-BOM-001",
+        "filename": "06_bom_and_delivery.json",
+        "page": null,
+        "locator": "/components",
+        "quote": "[{\"line\": \"10\", \"material_reference\": \"DEMO-FAB-01\", \"homogeneous_material_id\": \"MAIN-FABRIC-01\", \"quantity\": \"0.20\", \"unit\": \"kg\", \"basis\": \"per_finished_garment\", \"is_textile\": true, \"non_textile_animal_origin\": false}]"
+      }
+    }
+  ],
+  "missing_fields": [
+    "product.gtin",
+    "item.upi",
+    "batch.co2_footprint_kg",
+    "product.durability_score",
+    "product.repairability_score",
+    "svhc.assessment",
+    "product.espr_compliance",
+    "product.repair_instructions",
+    "product.disposal_instructions"
+  ],
+  "context": {
+    "declared_target": {
+      "product_model": "DEMO-TEE-01",
+      "sku": "DEMO-TEE-01-BLUE-M",
+      "garment_batch": "GAR-202611-B01",
+      "material_ref": "DEMO-FAB-01",
+      "material_lot": "FAB-202611-01",
+      "homogeneous_material_id": "MAIN-FABRIC-01",
+      "market": "DE"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "case_id": "case_06",
+  "baseline_id": "TEXTILE-COMPLIANCE-BASELINE",
+  "evaluation_as_of": "2026-12-02",
+  "assessment_kind": "selected_legal_compliance",
+  "results": [
+    {
+      "rule_id": "TCB-L01",
+      "applicability": "applicable",
+      "outcome": "met",
+      "reason": "Claim agrees with the declared textile-fibre basis.",
+      "evidence_observation_ids": [
+        "eeb3a715-36f7-5bd4-8dab-b47304382aab",
+        "ce01a2b6-3b49-5da0-b88b-5cce3514beff",
+        "bfc82e9f-fe28-5439-a942-7e40e569f420",
+        "8e114061-bf2e-5146-8028-573f7057b911"
+      ],
+      "related_data_quality_check_ids": [
+        "DQ-02",
+        "DQ-03"
+      ]
+    },
+    {
+      "rule_id": "TCB-L02",
+      "applicability": "applicable",
+      "outcome": "met",
+      "reason": "The required animal-origin statement is present in the complete label proof.",
+      "evidence_observation_ids": [
+        "b649fe5f-98a2-5044-9729-d111c9376643",
+        "5cd58331-864f-54e1-addb-e335dfb10e47",
+        "ce01a2b6-3b49-5da0-b88b-5cce3514beff"
+      ],
+      "related_data_quality_check_ids": []
+    },
+    {
+      "rule_id": "TCB-L03",
+      "applicability": "applicable",
+      "outcome": "met",
+      "reason": "The complete label proof declares supported fibre names and percentages in descending order.",
+      "evidence_observation_ids": [
+        "8893e022-4207-576a-aa34-8eb2db058626",
+        "ce01a2b6-3b49-5da0-b88b-5cce3514beff",
+        "7207302c-6ec1-5991-9e55-80c449ea6330"
+      ],
+      "related_data_quality_check_ids": [
+        "DQ-02"
+      ]
+    },
+    {
+      "rule_id": "TCB-C01",
+      "applicability": "applicable",
+      "outcome": "met",
+      "reason": "Explicit below-LOQ upper bound is at or below 75 mg/kg.",
+      "evidence_observation_ids": [
+        "8893e022-4207-576a-aa34-8eb2db058626",
+        "d7d3b69e-9360-593d-b58d-9b720fd7b38a",
+        "e23be1eb-0d28-5bb2-8e81-5669d8185046",
+        "f3026fe7-92f4-5cd3-b7c6-3afdba4e46e5",
+        "e39c176e-1258-5349-b090-8be8f297933a",
+        "498a0b1e-29f5-59a3-b2e6-9aedea86a99e",
+        "517b7b63-f44f-5d6a-af16-3d980722cd81",
+        "b9c3d664-f3d2-5962-be1c-78ecb1f6ae49",
+        "ceab66c6-7ef3-59f4-96b6-168f59ac34c6",
+        "b696fbeb-5792-5b97-9a44-4ffa83e2067d",
+        "417fd42b-5f83-51d4-a8bb-e8240e8db644",
+        "a350acae-0fa9-5e56-824c-f0f4a654c144"
+      ],
+      "related_data_quality_check_ids": [
+        "DQ-04",
+        "DQ-05"
+      ]
+    }
+  ],
+  "overall_legal_compliance": "not_assessed"
+}

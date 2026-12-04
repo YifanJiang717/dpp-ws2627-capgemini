@@ -1,0 +1,67 @@
+{
+  "case_id": "case_04",
+  "ruleset_id": "TEXTILE-DATA-QUALITY-CHECKS",
+  "evaluation_as_of": "2026-12-02",
+  "assessment_kind": "data_quality",
+  "results": [
+    {
+      "outcome": "issue_identified",
+      "reason": "Missing agreed profile fields: variant.sku",
+      "evidence_observation_ids": [
+        "c8f3488a-1934-5026-8106-d3e1b84e854b",
+        "761c5f70-e4d6-57b9-8162-71f431cefdc5",
+        "a8730808-21ba-53a7-b298-c1462ebf7652",
+        "31747234-5b57-5322-ab16-ba231db1f502",
+        "28a6eb83-afb6-53c0-995f-ecbd83aec1b7",
+        "abfd7b68-4275-5b22-ac23-08e2d628b946",
+        "55f26f4c-6703-5c66-bb79-f34d7e6edca2"
+      ],
+      "check_id": "DQ-01"
+    },
+    {
+      "outcome": "issue_identified",
+      "reason": "Invalid percentage structure.",
+      "evidence_observation_ids": [
+        "abfd7b68-4275-5b22-ac23-08e2d628b946",
+        "55f26f4c-6703-5c66-bb79-f34d7e6edca2",
+        "1cce4ae5-3d8a-568e-8388-efaab50ae130"
+      ],
+      "check_id": "DQ-02"
+    },
+    {
+      "outcome": "issue_identified",
+      "reason": "Conflicting declarations retained.",
+      "evidence_observation_ids": [
+        "abfd7b68-4275-5b22-ac23-08e2d628b946",
+        "55f26f4c-6703-5c66-bb79-f34d7e6edca2"
+      ],
+      "check_id": "DQ-03"
+    },
+    {
+      "outcome": "met",
+      "reason": "Present evidence scopes connect to the target; absent lab evidence is handled by TCB-C01.",
+      "evidence_observation_ids": [
+        "6b025b3b-bec0-54e5-8873-458fb9f2d1c6",
+        "0d06a8b2-e37d-5152-9c24-7ac2abc9c688",
+        "28a6eb83-afb6-53c0-995f-ecbd83aec1b7",
+        "460e381a-413b-56f1-b43b-ae7b6debb4bf",
+        "57e90428-d799-52ef-97e4-309ae463ab9d",
+        "31747234-5b57-5322-ab16-ba231db1f502",
+        "36bbc6b7-3fee-5c01-bd85-0104533f3744",
+        "9eb097c1-d45a-577e-8b11-e77447cdd089",
+        "6e5b8953-08fa-5d40-a0d4-4a4d9fb18a55",
+        "ce53784e-317a-5f77-afd9-19d625d0bb39"
+      ],
+      "check_id": "DQ-04"
+    },
+    {
+      "outcome": "met",
+      "reason": "Stated dates checked; no expiry invented for laboratory reports.",
+      "evidence_observation_ids": [
+        "c25cdc4c-d5a8-5896-bc80-18f5af72636b",
+        "bdded490-9349-521d-bd1f-461fcd4c0039"
+      ],
+      "check_id": "DQ-05"
+    }
+  ]
+}

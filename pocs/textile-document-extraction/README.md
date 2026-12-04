@@ -75,3 +75,43 @@ The mock reads the English labels used by the fixture. It accepts a space or col
 The parser handles one article and the fixture's line-oriented layout. It reads care instructions through the next recognized label, known section heading, blank line, or page end. It accepts ISO and English day-month-year dates, the areal units in the schema, percentages followed by `by <basis>`, and carbon declarations in `g` or `kg` of `CO₂e` or `CO2e` followed by `per <basis>`. It relies on selectable PDF text and does not perform OCR, infer arbitrary layouts, or check the semantic accuracy of declarations.
 
 On the supplied PDF, structured mode produces 12 extracted fields and one missing field, `carbonFootprint`.
+
+## Team canonical extraction v1.0.0
+
+The team [Draft-07 schema](fixtures/team-samples/Sample_Cases/Extraction_Schema.json) and [52-field catalog](fixtures/team-samples/Sample_Cases/Extraction_Fields.json) are the target contract for future extraction. The existing CLI, mock, and v0.1.0 validator continue to support the original 13-field proof of concept. The canonical validator is available as a separate module. The CLI currently produces v0.1.0 output.
+
+| Area | Preliminary v0.1.0 | Team v1.0.0 |
+|---|---|---|
+| Envelope | One article and a field-keyed object. The CLI wraps it in a single-PDF envelope. | A case with synthetic document metadata, an evaluation date, declared target context, observations, and a missing-field list. The team schema requires `synthetic: true`. |
+| Fields and conflicts | 13 keys with one chosen value or an ambiguous status per key. | 52 dotted observation paths across product, material, batch, certificates, lab, label, and BOM records. Multiple observations can retain conflicting values for the same field and scope. |
+| Values and scope | Typed values with some units, bases, and free-text scopes embedded in the values. | Raw strings alongside normalized values, including decimal strings in specified measurements, component arrays, and separate scope levels and references. |
+| Evidence | One or more page quotes per field, with an optional source label. | Each observation has an evidence kind, one source document reference, a quote, a PDF page or JSON Pointer, and an `unreviewed` review state. |
+| Missing data | A missing field has a null value and an empty evidence array. | `missing_fields` lists absent information. A source may also support a `not_supplied` observation with a null normalized value. |
+
+Some preliminary concepts need mapping decisions. The canonical catalog distinguishes `material.origin` from `batch.garment_origin`. `variant.sku` requires evidence that a supplier article code identifies a variant. `product.finished_weight` records absolute weight. The catalog has no observation paths for fabric mass per area, production stage, or carbon footprint.
+
+### Validation and sample findings
+
+`validateCanonicalExtraction(result, { sourceBytes })` in `src/validate-canonical-extraction.mjs` returns an array of `{ path, message }` issues. Ajv validates the unchanged schema with date and UUID format checking. The validator also checks catalog value types and scope levels, unique document and observation IDs, matching document IDs and filenames, page bounds against declared PDF page counts, and JSON Pointer syntax. The optional `sourceBytes` map uses document IDs as keys and original byte buffers as values. With that map, the validator checks the SHA-256 digest of each document and verifies that JSON Pointers resolve in the associated JSON.
+
+- All six expected results pass validation with their original files. The schema and catalog agree on the 52 observation paths, all of which occur across the cases. The fixture tests also compare PDF page counts and check digital PDF quotes against the actual text layer. Case 06 contains a scanned certificate whose quote text requires OCR to verify.
+- Every case lists nine paths outside the observation catalog, including `product.gtin`, `item.upi`, and `batch.co2_footprint_kg`. Draft-07 permits any unique string in `missing_fields`, while `observations[].field_path` is constrained to the 52 catalog entries. The validator keeps that distinction.
+- Cases 01, 03, and 04 have a `not_supplied` observation for `label.pure_fibre_claim` without a matching missing-field entry. Cases 03 and 04 also show that a path can appear in both places. The team contract specifies no synchronization rule.
+- The field catalog defines a type and allowed scopes per path. The schema constrains types for selected fields and uses a shared scope enum. The validator applies the catalog definitions alongside the schema. For example, the schema applies a date format to `lab.issue_date` and `batch.production_date`, while `certificate.issue_date` has only the catalog's string type.
+- Cases 02 and 04 contain conflicting `material.composition` observations for the same material reference. Each observation retains its source, value, and unreviewed state.
+
+The canonical validator checks provenance references and structure. PDF quote and page-count verification against physical files is covered by the fixture tests. Canonical extraction generation, OCR for scanned sources, and provider integration are future work. Compliance assessment and data-quality rules are outside this module.
+
+Run the full suite from the repository root in PowerShell.
+
+```powershell
+Set-Location .\pocs\textile-document-extraction
+npm.cmd ci --cache .npm-cache
+npm.cmd test
+```
+
+Run only the canonical tests from the PoC directory.
+
+```powershell
+node --test .\test\canonical-extraction.test.mjs
+```

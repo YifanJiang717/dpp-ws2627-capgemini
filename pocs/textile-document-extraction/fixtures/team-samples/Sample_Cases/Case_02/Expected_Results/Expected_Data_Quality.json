@@ -1,0 +1,73 @@
+{
+  "case_id": "case_02",
+  "ruleset_id": "TEXTILE-DATA-QUALITY-CHECKS",
+  "evaluation_as_of": "2026-12-02",
+  "assessment_kind": "data_quality",
+  "results": [
+    {
+      "outcome": "met",
+      "reason": "Agreed profile fields have source values.",
+      "evidence_observation_ids": [
+        "5904ff75-4b83-5c0b-a0a0-453253940768",
+        "f16902a7-3eaf-5c5d-a97c-112408b94317",
+        "56913978-dbd4-598c-8639-82688f6bb4e7",
+        "f500f586-116b-53ab-93fe-d30a42a6dfbc",
+        "1e45ac17-190e-5fda-8e58-8d6d24a1b65f",
+        "786ad1fa-2c4e-5373-a430-2749a92b8fc7",
+        "5ef411ab-c745-5aba-b0d8-dd5780cec2b1",
+        "ac018d0e-9e6d-523e-b396-0de172f5e504"
+      ],
+      "check_id": "DQ-01"
+    },
+    {
+      "outcome": "met",
+      "reason": "Supplied composition percentages are numeric, within range, unique by fibre and total 100.",
+      "evidence_observation_ids": [
+        "5ef411ab-c745-5aba-b0d8-dd5780cec2b1",
+        "ac018d0e-9e6d-523e-b396-0de172f5e504",
+        "628f758a-2255-547a-8889-78c50f05bdc1"
+      ],
+      "check_id": "DQ-02"
+    },
+    {
+      "outcome": "issue_identified",
+      "reason": "Conflicting declarations retained.",
+      "evidence_observation_ids": [
+        "5ef411ab-c745-5aba-b0d8-dd5780cec2b1",
+        "ac018d0e-9e6d-523e-b396-0de172f5e504"
+      ],
+      "check_id": "DQ-03"
+    },
+    {
+      "outcome": "issue_identified",
+      "reason": "Scope mismatch: lab.material_lot / supply.material_lot, lab.garment_batch / batch.number",
+      "evidence_observation_ids": [
+        "f69a97d8-8466-5b19-b9ce-410d7357de69",
+        "b8473ecc-f763-5164-a2e7-2692bad3133f",
+        "786ad1fa-2c4e-5373-a430-2749a92b8fc7",
+        "599dd6b0-7fb6-5816-912b-f1deee0c8bfd",
+        "5594bbde-5df1-56fb-b825-dab440ea8b68",
+        "1e45ac17-190e-5fda-8e58-8d6d24a1b65f",
+        "e0bec5db-c0e2-549f-8791-6a42d5e9a882",
+        "166a3057-a9e6-543c-9a04-11e6c0369d0c",
+        "4ef2aaa2-a847-580d-b5c8-6f23d7bea526",
+        "e71632ad-9295-5507-9094-5f9d7aee60a5",
+        "c9f32daf-74ea-5d87-b091-640bb3db9a6b",
+        "bfb4d13e-2021-5daa-b3fa-91fef501e60e",
+        "f6a552a4-07fb-5813-aa94-3d683b2419f3",
+        "f38758a1-0199-543f-ba6f-51dd47bfa626"
+      ],
+      "check_id": "DQ-04"
+    },
+    {
+      "outcome": "issue_identified",
+      "reason": "Explicit certificate expiry precedes assessment date.",
+      "evidence_observation_ids": [
+        "c781d9cd-8483-5d1d-90b2-7adcfb0c812c",
+        "93c9daaa-096b-5adb-8944-0eac5d5c3685",
+        "e5de27e7-4c25-5d26-a19f-d3d43e36a7db"
+      ],
+      "check_id": "DQ-05"
+    }
+  ]
+}

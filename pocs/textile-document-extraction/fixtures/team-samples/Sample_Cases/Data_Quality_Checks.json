@@ -1,0 +1,79 @@
+{
+  "ruleset_id": "TEXTILE-DATA-QUALITY-CHECKS",
+  "assessment_date": "2026-12-02",
+  "purpose": "Data validity and evidence reliability checks. These are not legal requirements.",
+  "checks": [
+    {
+      "check_id": "DQ-01",
+      "title": "Agreed profile completeness",
+      "classification": "data_quality",
+      "required_fields": [
+        "product.model",
+        "variant.sku",
+        "product.market",
+        "product.category",
+        "batch.number",
+        "material.reference",
+        "material.composition"
+      ],
+      "logic": "Check the agreed product/model, SKU, market, category, batch, material reference and composition fields for sourced values. Missing expected profile data is a data-quality issue, not automatically a legal violation."
+    },
+    {
+      "check_id": "DQ-02",
+      "title": "Composition percentage structure",
+      "classification": "data_quality",
+      "required_fields": [
+        "material.composition",
+        "label.composition"
+      ],
+      "logic": "For each supplied material or label composition declaration, require numeric percentages between 0 and 100, no duplicate fibre entries, and a total of 100. Do not repair a total or invent the remainder. These are structural checks, separate from statutory claim and label rules."
+    },
+    {
+      "check_id": "DQ-03",
+      "title": "Conflicting material declarations",
+      "classification": "data_quality",
+      "required_fields": [
+        "material.composition"
+      ],
+      "logic": "Compare declarations for the same material and percentage basis. Retain conflicting sources without choosing a winner. Different production-stage origins are not automatically contradictory."
+    },
+    {
+      "check_id": "DQ-04",
+      "title": "Evidence scope",
+      "classification": "data_quality",
+      "required_fields": [
+        "certificate.material_ref",
+        "certificate.family",
+        "material.family",
+        "material.reference",
+        "material.homogeneous_material_id",
+        "batch.number",
+        "lab.material_ref",
+        "lab.material_lot",
+        "lab.garment_batch",
+        "lab.homogeneous_material_id",
+        "supply.material_ref",
+        "supply.material_lot",
+        "supply.garment_batch"
+      ],
+      "logic": "Check present certificates against their material/family and supply links; check present laboratory reports against their material, lot, garment batch and homogeneous-material references. Missing identifiers require review. An entirely absent report is handled by TCB-C01, not a fabricated scope mismatch."
+    },
+    {
+      "check_id": "DQ-05",
+      "title": "Stated document dates",
+      "classification": "data_quality",
+      "required_fields": [
+        "certificate.valid_from",
+        "certificate.valid_until",
+        "lab.issue_date"
+      ],
+      "logic": "Compare stated certificate validity and report issue dates with the fixed assessment date. Expired certificates are issues; missing, unreadable or future dates require review. A report without a stated expiry is not automatically expired."
+    }
+  ],
+  "outcome_definitions": {
+    "met": "The configured check is satisfied.",
+    "issue_identified": "A specific data-quality problem is present.",
+    "needs_review": "The available data needs confirmation.",
+    "unable_to_assess": "Insufficient data is available to run the check."
+  }
+}
