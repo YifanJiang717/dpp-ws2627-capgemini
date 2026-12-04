@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
+import { resolveJsonPointer } from './json-pointer.mjs';
 
 const teamContract = new URL('../fixtures/team-samples/Sample_Cases/', import.meta.url);
 const schema = JSON.parse(readFileSync(new URL('Extraction_Schema.json', teamContract), 'utf8'));
@@ -10,20 +11,6 @@ const fields = new Map(catalog.map((field) => [field.field_path, field]));
 const ajv = new Ajv({ allErrors: true, strictTypes: false });
 addFormats(ajv);
 const validateSchema = ajv.compile(schema);
-
-function resolvesPointer(document, locator) {
-  if (locator === '') return true;
-  for (const token of locator.slice(1).split('/')) {
-    const key = token.replace(/~1/g, '/').replace(/~0/g, '~');
-    if (document === null || typeof document !== 'object' ||
-        (Array.isArray(document) && !/^(?:0|[1-9][0-9]*)$/.test(key)) ||
-        !Object.hasOwn(document, key)) {
-      return false;
-    }
-    document = document[key];
-  }
-  return true;
-}
 
 /**
  * Validate a canonical extraction without changing it. If provided,
@@ -107,7 +94,7 @@ export function validateCanonicalExtraction(result, { sourceBytes } = {}) {
       if (page !== null) addIssue(`${path}/source/page`, 'JSON sources require a null page.');
       if (locator === null || (locator !== '' && !locator.startsWith('/')) || /~(?![01])/.test(locator)) {
         addIssue(`${path}/source/locator`, 'Expected a JSON Pointer.');
-      } else if (jsonDocuments.has(documentId) && !resolvesPointer(jsonDocuments.get(documentId), locator)) {
+      } else if (jsonDocuments.has(documentId) && resolveJsonPointer(jsonDocuments.get(documentId), locator) === undefined) {
         addIssue(`${path}/source/locator`, 'JSON Pointer does not resolve in the source document.');
       }
     }

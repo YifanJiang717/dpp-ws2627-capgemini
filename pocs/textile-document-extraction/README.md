@@ -1,6 +1,6 @@
 # Textile supplier PDF extraction
 
-This standalone proof of concept reads a local PDF and writes page-indexed JSON to stdout. It uses the PDF's embedded text layer and can optionally extract 13 textile attributes with a local mock provider. It requires no running DPP services, database, or API credentials.
+This standalone proof of concept reads a local PDF or a case directory and writes JSON to stdout. The single-PDF mode can optionally extract 13 textile attributes with a local mock provider. Case ingestion collects the original PDF text layers and parsed JSON records for later extraction. It requires no running DPP services, database, or API credentials.
 
 ## Windows PowerShell
 
@@ -115,3 +115,57 @@ Run only the canonical tests from the PoC directory.
 ```powershell
 node --test .\test\canonical-extraction.test.mjs
 ```
+
+## Multi-document case ingestion
+
+Use the case's `Uploaded_Documents` directory. From the repository root in PowerShell:
+
+```powershell
+Set-Location .\pocs\textile-document-extraction
+npm.cmd ci --cache .npm-cache
+npm.cmd test
+node .\src\cli.mjs --case .\fixtures\team-samples\Sample_Cases\Case_01\Uploaded_Documents
+node .\src\cli.mjs --case .\fixtures\team-samples\Sample_Cases\Case_04\Uploaded_Documents
+node .\src\cli.mjs --case .\fixtures\team-samples\Sample_Cases\Case_06\Uploaded_Documents
+```
+
+`ingestCase(directory)` in `src/ingest-case.mjs` returns the same intermediate object as the CLI. Its markers are `kind: "document_ingestion"` and `ingestion_version: "1.0.0"`. Canonical extraction observations are a separate deliverable. The module reads direct, regular PDF and JSON files in filename order, ignoring subdirectories, symlinks, and other extensions. It rejects `Expected_Results` as an input directory.
+
+The following abbreviated example uses a readable PDF from Case 01. The page text and hash are shortened here. Runtime output contains the complete values.
+
+```json
+{
+  "kind": "document_ingestion",
+  "ingestion_version": "1.0.0",
+  "missing_roles": [],
+  "documents": [
+    {
+      "document_id": "DEMO-SPEC-001",
+      "id_origin": "source",
+      "filename": "01_product_specification.pdf",
+      "media_type": "application/pdf",
+      "role": "product_specification",
+      "modality": "digital_text",
+      "sha256": "<64 lowercase hexadecimal characters>",
+      "pages": 1,
+      "content": [{ "page": 1, "text": "…\nDocument reference DEMO-SPEC-001\n…" }],
+      "status": "ok",
+      "message": null,
+      "source_id": {
+        "value": "DEMO-SPEC-001",
+        "page": 1,
+        "locator": null,
+        "quote": "Document reference DEMO-SPEC-001"
+      }
+    }
+  ]
+}
+```
+
+Each document's hash covers its original bytes. For PDFs, `content` holds the extractor's page records and `pages` gives the total page count. For JSON, `content` holds the parsed value and `pages` is null. Use `resolveJsonPointer(content, "/components/0/homogeneous_material_id")` from `src/json-pointer.mjs` to resolve a locator within a document. The function returns `undefined` for invalid or unresolved pointers and preserves a JSON `null`.
+
+A recognized first-page PDF heading determines the role when it identifies a single role. Supported filename stems supply a fallback, including for scanned files. Recognized BOM or delivery keys and the `bom_and_delivery` filename identify structured supplier records. Unknown roles use null. PDF IDs come from role-specific reference labels and preserve the source page and quote. JSON IDs come from the top-level `document_id` and preserve the `/document_id` locator. If an ID is absent, conflicting within a PDF, or shared across files in a case, the intermediate ID uses `generated:<URL-encoded filename>:<SHA-256>`. It uses `unreadable` in place of the hash when bytes cannot be read, and a numeric suffix if the generated value collides with another ID. The `id_origin` field identifies generated IDs.
+
+`missing_roles` lists the six supported roles that are absent from the upload, including the laboratory report in Case 04. A file with a recognized name can account for a role even if processing fails. Review each document's status for `ok`, `ocr_required`, `invalid_json`, `pdf_error`, or `read_error`. Per-file errors leave the collection available and the CLI exits successfully if it can read the directory. A missing or unreadable directory makes the CLI exit with code 1.
+
+Case 06's certificate retains its page with empty text and reports `ocr_required`. The POC uses the absence of selectable text on every page as a scan heuristic, so blank or vector-only PDFs can receive the same status, and a mixed PDF with selectable text on at least one page is classified as digital. Roles and source IDs depend on the supported English headings, labels, and filenames. OCR, general layout analysis, and canonical observation generation are future work.
